@@ -15,8 +15,8 @@ Counted from the links below on 18 November 2026. Every number here is a count o
 
 | Metric | Count |
 | --- | --- |
-| **Merged PRs (each linked below)** | **133** (16 of these predate the author joining Code Orange, marked *) |
-| **Open PRs (each linked below)** | **35** |
+| **Merged PRs (each linked below)** | **134** (16 of these predate the author joining Code Orange, marked *) |
+| **Open PRs (each linked below)** | **33** |
 | **Distinct repositories with a merged PR** | **32** |
 | **Contributors with a merged PR** | **12** |
 | **Code reviews: other people's PRs reviewed (each linked below)** | **105** by 8 builders |
@@ -29,14 +29,14 @@ The data lives in [`data/prs.json`](data/prs.json). This page and [codeorange.de
 
 ## New This Month (18 November 2026)
 
-**10 newly merged** and **16 newly opened** since the last recount.
+**10 newly merged** and **15 newly opened** since the last recount.
 
 - **Peter**: kernel-node [#117](https://github.com/kernel-node/kernel-node/pull/117) · [#118](https://github.com/kernel-node/kernel-node/pull/118) · [#119](https://github.com/kernel-node/kernel-node/pull/119) · [#121](https://github.com/kernel-node/kernel-node/pull/121) · [#122](https://github.com/kernel-node/kernel-node/pull/122) · bitcoin-address-book [#9](https://github.com/2140-dev/bitcoin-address-book/pull/9)
 - **Stonepillar**: Floresta [#1404](https://github.com/getfloresta/Floresta/pull/1404) log to a file by default · [#1105](https://github.com/getfloresta/Floresta/pull/1105) JSON-RPC authentication
 - **Arowolo**: bdk-ffi [#1153](https://github.com/bitcoindevkit/bdk-ffi/pull/1153)
 - **Mwihoti**: rust-payjoin [#2060](https://github.com/payjoin/rust-payjoin/pull/2060)
 
-Newly opened: Peter (12), Psychemist (1), Arowolo (1), Stonepillar (2)
+Newly opened: Peter (12), Psychemist (1), Stonepillar (2)
 
 ---
 
@@ -54,7 +54,7 @@ This dashboard is Code Orange's public source for **current PR output**. Histori
 
 ---
 
-## Merged Pull Requests by Developer (133)
+## Merged Pull Requests by Developer (134)
 
 ### Peter ([@pzafonte](https://github.com/pzafonte)) - 39 merged
 | Project | PR | Date |
@@ -93,6 +93,16 @@ This dashboard is Code Orange's public source for **current PR output**. Histori
 | corepc | [#614](https://github.com/rust-bitcoin/corepc/pull/614) · [#604](https://github.com/rust-bitcoin/corepc/pull/604) | May–Jun 2026 |
 | Mastering Taproot (education) | [#12](https://github.com/aaron-recompile/mastering-taproot/pull/12) | Feb 2026 |
 
+### Arowolo ([@Arowolokehinde](https://github.com/Arowolokehinde)) - 10 merged
+| Project | PR | Date |
+| --- | --- | --- |
+| **rust-payjoin** | [#1659](https://github.com/payjoin/rust-payjoin/pull/1659) · [#1498](https://github.com/payjoin/rust-payjoin/pull/1498) · [#1457](https://github.com/payjoin/rust-payjoin/pull/1457) | Apr–Jun 2026 |
+| BDK (bdk-ffi) | [#1153](https://github.com/bitcoindevkit/bdk-ffi/pull/1153) · [#1119](https://github.com/bitcoindevkit/bdk-ffi/pull/1119) esplora client timeout | Oct–Nov 2026 |
+| bdk_wallet | [#622](https://github.com/bitcoindevkit/bdk_wallet/pull/622) | Nov 2026 |
+| BDK (coin-select) | [#71](https://github.com/bitcoindevkit/coin-select/pull/71) | Oct 2026 |
+| Mostro (Lightning P2P exchange) | [#848](https://github.com/MostroP2P/mostro/pull/848) | Aug 2026 |
+| Mostrix (Mostro client) | [#101](https://github.com/MostroP2P/mostrix/pull/101) · [#95](https://github.com/MostroP2P/mostrix/pull/95) | Jul 2026 |
+
 ### Dayvvo ([@dayvvo](https://github.com/dayvvo)) - 9 merged
 | Project | PR | Date |
 | --- | --- | --- |
@@ -103,15 +113,6 @@ This dashboard is Code Orange's public source for **current PR output**. Histori
 | Jam (JoinMarket UI) | [#725](https://github.com/joinmarket-webui/jam/pull/725)* | Mar 2024 |
 
 *2024 PRs predate Code Orange cohorts: listed as community-member history, not program outcomes.
-
-### Arowolo ([@Arowolokehinde](https://github.com/Arowolokehinde)) - 9 merged
-| Project | PR | Date |
-| --- | --- | --- |
-| **rust-payjoin** | [#1659](https://github.com/payjoin/rust-payjoin/pull/1659) · [#1498](https://github.com/payjoin/rust-payjoin/pull/1498) · [#1457](https://github.com/payjoin/rust-payjoin/pull/1457) | Apr–Jun 2026 |
-| BDK (bdk-ffi) | [#1153](https://github.com/bitcoindevkit/bdk-ffi/pull/1153) · [#1119](https://github.com/bitcoindevkit/bdk-ffi/pull/1119) esplora client timeout | Oct–Nov 2026 |
-| BDK (coin-select) | [#71](https://github.com/bitcoindevkit/coin-select/pull/71) | Oct 2026 |
-| Mostro (Lightning P2P exchange) | [#848](https://github.com/MostroP2P/mostro/pull/848) | Aug 2026 |
-| Mostrix (Mostro client) | [#101](https://github.com/MostroP2P/mostrix/pull/101) · [#95](https://github.com/MostroP2P/mostrix/pull/95) | Jul 2026 |
 
 ### Muhammad ([@muhahahmad68](https://github.com/muhahahmad68)) - 8 merged
 | Project | PR | Date |
@@ -155,7 +156,7 @@ This dashboard is Code Orange's public source for **current PR output**. Histori
 
 ---
 
-## Open / Under Review (35)
+## Open / Under Review (33)
 
 Link states re-checked 18 November 2026.
 
@@ -164,8 +165,8 @@ Link states re-checked 18 November 2026.
 | Peter | Bitcoin Core · kernel-node | bitcoin [#36858](https://github.com/bitcoin/bitcoin/pull/36858) · [#36857](https://github.com/bitcoin/bitcoin/pull/36857) kernel: prune locks and target pruning · [#36856](https://github.com/bitcoin/bitcoin/pull/36856) kernel: manual pruning · [#36854](https://github.com/bitcoin/bitcoin/pull/36854) · [#36799](https://github.com/bitcoin/bitcoin/pull/36799) · [#36739](https://github.com/bitcoin/bitcoin/pull/36739) · [#36738](https://github.com/bitcoin/bitcoin/pull/36738) · [#36735](https://github.com/bitcoin/bitcoin/pull/36735) · kernel-node [#126](https://github.com/kernel-node/kernel-node/pull/126) · [#125](https://github.com/kernel-node/kernel-node/pull/125) · [#124](https://github.com/kernel-node/kernel-node/pull/124) · [#123](https://github.com/kernel-node/kernel-node/pull/123) |
 | Vaan | bdk-cli | [#368](https://github.com/bitcoindevkit/bdk-cli/pull/368) |
 | Stonepillar | Floresta · utreexod | Floresta [#1447](https://github.com/getfloresta/Floresta/pull/1447) · [#1360](https://github.com/getfloresta/Floresta/pull/1360) · [#1249](https://github.com/getfloresta/Floresta/pull/1249) · [#926](https://github.com/getfloresta/Floresta/pull/926) BanMan · [#899](https://github.com/getfloresta/Floresta/pull/899) · [#872](https://github.com/getfloresta/Floresta/pull/872) · utreexod [#453](https://github.com/utreexo/utreexod/pull/453) |
+| Arowolo | bdk_wallet · BDK (bdk-ffi) · Mostro (Lightning P2P exchange) | bdk_wallet [#571](https://github.com/bitcoindevkit/bdk_wallet/pull/571) · bdk-ffi [#1138](https://github.com/bitcoindevkit/bdk-ffi/pull/1138) · [#1135](https://github.com/bitcoindevkit/bdk-ffi/pull/1135) · [#1114](https://github.com/bitcoindevkit/bdk-ffi/pull/1114) · [#1102](https://github.com/bitcoindevkit/bdk-ffi/pull/1102) · mostro [#896](https://github.com/MostroP2P/mostro/pull/896) |
 | Dayvvo | Btrust website | [#25](https://github.com/btrustteam/website/pull/25) |
-| Arowolo | bdk_wallet · BDK (bdk-ffi) · Mostro (Lightning P2P exchange) | bdk_wallet [#622](https://github.com/bitcoindevkit/bdk_wallet/pull/622) · [#571](https://github.com/bitcoindevkit/bdk_wallet/pull/571) · [#537](https://github.com/bitcoindevkit/bdk_wallet/pull/537) · bdk-ffi [#1138](https://github.com/bitcoindevkit/bdk-ffi/pull/1138) · [#1135](https://github.com/bitcoindevkit/bdk-ffi/pull/1135) · [#1114](https://github.com/bitcoindevkit/bdk-ffi/pull/1114) · [#1102](https://github.com/bitcoindevkit/bdk-ffi/pull/1102) · mostro [#896](https://github.com/MostroP2P/mostro/pull/896) |
 | Muhammad | bdk_wallet | [#603](https://github.com/bitcoindevkit/bdk_wallet/pull/603) · [#528](https://github.com/bitcoindevkit/bdk_wallet/pull/528) |
 | Psychemist | Bitcoin Core | [#36825](https://github.com/bitcoin/bitcoin/pull/36825) wallet: fix migration with watch-only transactions |
 | Diegodev | gossip_observer · b4os-bitcoin | gossip_observer [#12](https://github.com/jharveyb/gossip_observer/pull/12) · b4os-bitcoin [#5](https://github.com/danielabrozzoni/b4os-bitcoin/pull/5) |

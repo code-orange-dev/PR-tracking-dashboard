@@ -308,7 +308,6 @@
   {"github": "mwihoti", "repo": "saving-satoshi/saving-satoshi-script", "number": 20, "status": "open", "month": "May 2026"},
   {"github": "dayvvo", "repo": "btrustteam/website", "number": 25, "status": "open", "month": "May 2025"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk_wallet", "number": 571, "status": "open", "month": "Sep 2026"},
-  {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk_wallet", "number": 537, "status": "open", "month": "Aug 2026"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk-ffi", "number": 1138, "status": "open", "month": "Oct 2026"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk-ffi", "number": 1135, "status": "open", "month": "Sep 2026"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk-ffi", "number": 1114, "status": "open", "month": "Sep 2026"},
@@ -346,7 +345,7 @@
   {"github": "pzafonte", "repo": "kernel-node/kernel-node", "number": 125, "status": "open", "month": "Nov 2026", "firstSeen": "2026-11-18"},
   {"github": "pzafonte", "repo": "kernel-node/kernel-node", "number": 126, "status": "open", "month": "Nov 2026", "firstSeen": "2026-11-18"},
   {"github": "psychemist", "repo": "bitcoin/bitcoin", "number": 36825, "status": "open", "month": "Nov 2026", "note": "wallet: fix migration with watch-only transactions", "firstSeen": "2026-11-18"},
-  {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk_wallet", "number": 622, "status": "open", "month": "Nov 2026", "firstSeen": "2026-11-18"},
+  {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk_wallet", "number": 622, "status": "merged", "month": "Nov 2026", "firstSeen": "2026-11-30"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1447, "status": "open", "month": "Oct 2026", "firstSeen": "2026-11-18"},
   {"github": "Micah-Shallom", "repo": "utreexo/utreexod", "number": 453, "status": "open", "month": "Oct 2026", "firstSeen": "2026-11-18"}
  ],
