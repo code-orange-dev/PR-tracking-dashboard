@@ -16,6 +16,9 @@ Fields of a PR in data/prs.json:
   beforeJoining  true if merged before the author joined Code Orange (marked *)
   firstSeen      date of the recount that first listed it in its current state;
                  PRs with the latest "checked" date make up "New this month"
+
+Fields of a review in data/prs.json ("reviews": PRs by other people that a builder reviewed):
+  github, repo, number, status ("merged" | "open" | "closed"), month (month the PR was opened)
 """
 
 import json
@@ -37,11 +40,14 @@ def load():
 
 
 def dump(d):
-    """Stable, diff-friendly JSON: one PR per line."""
-    head = {k: v for k, v in d.items() if k != "prs"}
+    """Stable, diff-friendly JSON: one PR (and one review) per line."""
+    lists = [k for k in ("prs", "reviews") if k in d]
+    head = {k: v for k, v in d.items() if k not in lists}
     text = json.dumps(head, indent=1, ensure_ascii=False)[:-2]
-    rows = ",\n".join("  " + json.dumps(p, ensure_ascii=False) for p in d["prs"])
-    return text + ',\n "prs": [\n' + rows + "\n ]\n}\n"
+    for k in lists:
+        rows = ",\n".join("  " + json.dumps(p, ensure_ascii=False) for p in d[k])
+        text += f',\n "{k}": [\n' + rows + "\n ]"
+    return text + "\n}\n"
 
 
 def month_key(m):
@@ -78,6 +84,8 @@ def stats(d):
         "open": len(opened),
         "repos": len({p["repo"].lower() for p in merged}),
         "contributors": len({p["github"] for p in merged}),
+        "reviews": len(d.get("reviews", [])),
+        "reviewers": len({r["github"] for r in d.get("reviews", [])}),
     }
 
 
@@ -121,6 +129,7 @@ def render(d):
     a(f"| **Open PRs (each linked below)** | **{s['open']}** |")
     a(f"| **Distinct repositories with a merged PR** | **{s['repos']}** |")
     a(f"| **Contributors with a merged PR** | **{s['contributors']}** |")
+    a(f"| **Code reviews: other people's PRs reviewed (each linked below)** | **{s['reviews']}** by {s['reviewers']} builders |")
     a("")
     a("A PR listed here is the work of its author. Listing it records that the author is part of the Code Orange community; it doesn't claim Code Orange wrote, directed or caused it.")
     a("")
@@ -214,6 +223,28 @@ def render(d):
     a("")
     a("---")
     a("")
+    reviews = d.get("reviews", [])
+    a(f"## Code Reviews by Developer ({len(reviews)})")
+    a("")
+    a("Reviewing other people's pull requests is real work, and for maintainers it is most of the work. "
+      "Listed here: PRs by someone else, in Bitcoin projects, where the builder left a GitHub review "
+      f"(approve, request changes or comment). Found with GitHub search `reviewed-by:LOGIN`, re-checked {long_date(d.get('reviewsChecked', d['checked']))}. "
+      "Date = month the PR was opened.")
+    a("")
+    a("| Developer | Reviewed | Projects | PRs |")
+    a("| --- | --- | --- | --- |")
+    rorder = sorted(d["contributors"], key=lambda c: -sum(1 for r in reviews if r["github"] == c["github"]))
+    for c in rorder:
+        mine = [r for r in reviews if r["github"] == c["github"]]
+        if not mine:
+            continue
+        repos = list(OrderedDict.fromkeys(r["repo"] for r in sorted(mine, key=lambda r: -sum(1 for x in mine if x["repo"] == r["repo"]))))
+        mine.sort(key=lambda r: (repos.index(r["repo"]), -r["number"]))
+        proj = " · ".join(projects[r]["name"] for r in repos)
+        a(f"| {c['name']} | {len(mine)} | {proj} | {link_list(mine, projects, len(repos) > 1)} |")
+    a("")
+    a("---")
+    a("")
     a(END)
     return "\n".join(L)
 
@@ -225,6 +256,14 @@ def build():
         assert p["github"] in {c["github"] for c in d["contributors"]}, f"add {p['github']} to contributors"
         assert p["status"] in ("merged", "open"), p
         month_key(p["month"])
+    for r in d.get("reviews", []):
+        assert r["repo"] in d["projects"], f"add {r['repo']} to projects"
+        assert r["github"] in {c["github"] for c in d["contributors"]}, f"add {r['github']} to contributors"
+        assert r["status"] in ("merged", "open", "closed"), r
+        assert not any(p["github"] == r["github"] and p["repo"].lower() == r["repo"].lower() and p["number"] == r["number"] for p in d["prs"]), f"own PR listed as review: {r}"
+        month_key(r["month"])
+    rkeys = [(r["github"], r["repo"].lower(), r["number"]) for r in d.get("reviews", [])]
+    assert len(rkeys) == len(set(rkeys)), "duplicate reviews"
     keys = [(p["repo"].lower(), p["number"]) for p in d["prs"]]
     dupes = {k for k in keys if keys.count(k) > 1}
     assert not dupes, f"duplicate PRs: {dupes}"
