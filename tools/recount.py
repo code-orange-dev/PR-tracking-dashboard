@@ -12,7 +12,10 @@ Uses GitHub's issue search (`author:LOGIN is:pr`) through the `gh` CLI or a GITH
   * listed open PR now closed  -> removed
   * new merged/open PR by a listed developer in a repo already in data/prs.json
     (and not in the developer's own account) -> added with firstSeen = today
-and sets "checked" to today. Everything else is printed for a human to decide:
+and sets "checked" to today. It also rebuilds "reviews" (code reviews) from
+`reviewed-by:LOGIN is:pr -author:LOGIN`, keeping only repos whose owner already has
+a project in data/prs.json (new repos of a known owner are added to projects), and
+sets "reviewsChecked" to today. Everything else is printed for a human to decide:
 new repos (scope check per "How We Count"), PRs merged by their own author
 (search can't tell; check the merge commit), and developers search can't see.
 """
@@ -107,6 +110,35 @@ def main():
             elif when >= (d["checked"]):
                 review.append(f"New repo, check scope: {c['name']} {state}: {link} {it['title']}")
 
+    # Code reviews: other people's PRs each developer reviewed, in Bitcoin projects already listed
+    owners = {r.split("/")[0].lower() for r in d["projects"]}
+    reviews, unknown = [], set()
+    for c in d["contributors"]:
+        gh = c["github"]
+        own = {(p["repo"].lower(), p["number"]) for p in d["prs"] if p["github"] == gh}
+        for it in search(f"reviewed-by:{gh} is:pr -author:{gh}"):
+            repo = it["repository_url"].split("/repos/")[1]
+            owner = repo.split("/")[0].lower()
+            if owner == gh.lower() or (repo.lower(), it["number"]) in own:
+                continue
+            if owner not in owners:
+                unknown.add(f"{c['name']}: {repo}")
+                continue
+            repo = known_repos.get(repo.lower(), repo)
+            if repo.lower() not in known_repos and apply:
+                d["projects"][repo] = {"name": repo.split("/")[1]}
+                known_repos[repo.lower()] = repo
+            merged_at = (it.get("pull_request") or {}).get("merged_at")
+            reviews.append({"github": gh, "repo": repo, "number": it["number"],
+                            "status": "merged" if merged_at else it["state"], "month": month(it["created_at"])})
+        time.sleep(3)
+    print(f"## Code reviews: {len(reviews)} (was {len(d.get('reviews', []))})\n")
+    if unknown:
+        review.append("Reviews in repos of owners not on the dashboard (add the project if in scope): " + "; ".join(sorted(unknown)))
+    if apply:
+        d["reviews"] = reviews
+        d["reviewsChecked"] = today
+
     print(f"# Recount {today} (last: {d['checked']})\n")
     print("## Changes" + (" applied" if apply else " (run with --apply)"))
     print("\n".join(f"- {x}" for x in changes) or "- none")
@@ -118,6 +150,7 @@ def main():
     print("- For every newly merged PR, check it wasn't merged by its own author (merge commit author).")
     if apply:
         d["checked"] = today
+        d["projects"] = dict(sorted(d["projects"].items(), key=lambda kv: kv[0].lower()))
         DATA.write_text(json.dumps(d, indent=1, ensure_ascii=False))
         subprocess.run([sys.executable, str(ROOT / "tools" / "build.py")], check=True)
 
