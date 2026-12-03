@@ -231,6 +231,7 @@ Reviewing other people's pull requests is real work, and for maintainers it is m
 * We count: Bitcoin Core, rust-bitcoin, BDK, LDK, rust-payjoin, Floresta, peer-observer, wallets, Lightning/eCash infrastructure, and Bitcoin education repos (marked as such)
 * We do NOT count: PRs to a developer's own repos, orgs or forks (including PRs they merged themselves), or non-Bitcoin projects
 * PRs made before a member joined Code Orange are listed with * and excluded from program-outcome claims
+* Work on forges that GitHub search cannot see (for example rust-bitcoin's own forge) is not collected automatically, and we never scrape those forges. Developers send us the links themselves; we add them by hand, marked † (self-reported). To add yours, open an issue or PR here with the links
 
 ---
 
