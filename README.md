@@ -2,7 +2,7 @@
 
 > **Tracking every pull request by Code Orange community members to Bitcoin open-source projects.**
 >
-> Last updated: 18 November 2026 | Link states checked weekly by CI (`tools/verify_dashboard.py`)
+> Last updated: 1 December 2026 | Link states checked weekly by CI (`tools/verify_dashboard.py`)
 
 ---
 
@@ -11,12 +11,12 @@
 
 ## Summary
 
-Counted from the links below on 18 November 2026. Every number here is a count of linked PRs, nothing else.
+Counted from the links below on 1 December 2026. Every number here is a count of linked PRs, nothing else.
 
 | Metric | Count |
 | --- | --- |
 | **Merged PRs (each linked below)** | **134** (16 of these predate the author joining Code Orange, marked *) |
-| **Open PRs (each linked below)** | **33** |
+| **Open PRs (each linked below)** | **40** |
 | **Distinct repositories with a merged PR** | **32** |
 | **Contributors with a merged PR** | **12** |
 | **Code reviews: other people's PRs reviewed (each linked below)** | **105** by 8 builders |
@@ -27,16 +27,14 @@ The data lives in [`data/prs.json`](data/prs.json). This page and [codeorange.de
 
 ---
 
-## New This Month (18 November 2026)
+## New This Month (1 December 2026)
 
-**10 newly merged** and **15 newly opened** since the last recount.
+**4 newly merged** and **7 newly opened** since the last recount.
 
-- **Peter**: kernel-node [#117](https://github.com/kernel-node/kernel-node/pull/117) · [#118](https://github.com/kernel-node/kernel-node/pull/118) · [#119](https://github.com/kernel-node/kernel-node/pull/119) · [#121](https://github.com/kernel-node/kernel-node/pull/121) · [#122](https://github.com/kernel-node/kernel-node/pull/122) · bitcoin-address-book [#9](https://github.com/2140-dev/bitcoin-address-book/pull/9)
-- **Stonepillar**: Floresta [#1404](https://github.com/getfloresta/Floresta/pull/1404) log to a file by default · [#1105](https://github.com/getfloresta/Floresta/pull/1105) JSON-RPC authentication
-- **Arowolo**: bdk-ffi [#1153](https://github.com/bitcoindevkit/bdk-ffi/pull/1153)
-- **Mwihoti**: rust-payjoin [#2060](https://github.com/payjoin/rust-payjoin/pull/2060)
+- **Vaan**: rust-miniscript [#1058](https://github.com/rust-bitcoin/rust-miniscript/pull/1058) · [#1052](https://github.com/rust-bitcoin/rust-miniscript/pull/1052) · [#1050](https://github.com/rust-bitcoin/rust-miniscript/pull/1050)
+- **Arowolo**: bdk_wallet [#622](https://github.com/bitcoindevkit/bdk_wallet/pull/622)
 
-Newly opened: Peter (12), Psychemist (1), Stonepillar (2)
+Newly opened: Peter (2), Stonepillar (3), Arowolo (1), Psychemist (1)
 
 ---
 
@@ -46,7 +44,7 @@ This dashboard is Code Orange's public source for **current PR output**. Histori
 
 | Field | Rule |
 | --- | --- |
-| **Reporting cutoff** | Link-level verification through **18 November 2026**. |
+| **Reporting cutoff** | Link-level verification through **1 December 2026**. |
 | **Attribution** | Count only in-scope Bitcoin OSS PRs with a direct link. PRs made before a developer joined Code Orange may be listed as history, but are excluded from program-outcome claims. |
 | **PR state** | *Merged* means accepted upstream. *Open / under review* means submitted and neither merged nor closed at the reporting cutoff. Closed-unmerged PRs are not counted as open. |
 | **Metric owner** | The named Code Orange **PR Verifier**, recorded in the weekly operating scorecard. |
@@ -156,19 +154,19 @@ This dashboard is Code Orange's public source for **current PR output**. Histori
 
 ---
 
-## Open / Under Review (33)
+## Open / Under Review (40)
 
-Link states re-checked 18 November 2026.
+Link states re-checked 1 December 2026.
 
 | Developer | Project | PR |
 | --- | --- | --- |
-| Peter | Bitcoin Core · kernel-node | bitcoin [#36858](https://github.com/bitcoin/bitcoin/pull/36858) · [#36857](https://github.com/bitcoin/bitcoin/pull/36857) kernel: prune locks and target pruning · [#36856](https://github.com/bitcoin/bitcoin/pull/36856) kernel: manual pruning · [#36854](https://github.com/bitcoin/bitcoin/pull/36854) · [#36799](https://github.com/bitcoin/bitcoin/pull/36799) · [#36739](https://github.com/bitcoin/bitcoin/pull/36739) · [#36738](https://github.com/bitcoin/bitcoin/pull/36738) · [#36735](https://github.com/bitcoin/bitcoin/pull/36735) · kernel-node [#126](https://github.com/kernel-node/kernel-node/pull/126) · [#125](https://github.com/kernel-node/kernel-node/pull/125) · [#124](https://github.com/kernel-node/kernel-node/pull/124) · [#123](https://github.com/kernel-node/kernel-node/pull/123) |
+| Peter | Bitcoin Core · kernel-node · rust-bitcoinkernel | bitcoin [#36909](https://github.com/bitcoin/bitcoin/pull/36909) · [#36858](https://github.com/bitcoin/bitcoin/pull/36858) · [#36857](https://github.com/bitcoin/bitcoin/pull/36857) kernel: prune locks and target pruning · [#36856](https://github.com/bitcoin/bitcoin/pull/36856) kernel: manual pruning · [#36854](https://github.com/bitcoin/bitcoin/pull/36854) · [#36799](https://github.com/bitcoin/bitcoin/pull/36799) · [#36739](https://github.com/bitcoin/bitcoin/pull/36739) · [#36738](https://github.com/bitcoin/bitcoin/pull/36738) · [#36735](https://github.com/bitcoin/bitcoin/pull/36735) · kernel-node [#126](https://github.com/kernel-node/kernel-node/pull/126) · [#125](https://github.com/kernel-node/kernel-node/pull/125) · [#124](https://github.com/kernel-node/kernel-node/pull/124) · [#123](https://github.com/kernel-node/kernel-node/pull/123) · rust-bitcoinkernel [#236](https://github.com/sedited/rust-bitcoinkernel/pull/236) |
 | Vaan | bdk-cli | [#368](https://github.com/bitcoindevkit/bdk-cli/pull/368) |
-| Stonepillar | Floresta · utreexod | Floresta [#1447](https://github.com/getfloresta/Floresta/pull/1447) · [#1360](https://github.com/getfloresta/Floresta/pull/1360) · [#1249](https://github.com/getfloresta/Floresta/pull/1249) · [#926](https://github.com/getfloresta/Floresta/pull/926) BanMan · [#899](https://github.com/getfloresta/Floresta/pull/899) · [#872](https://github.com/getfloresta/Floresta/pull/872) · utreexod [#453](https://github.com/utreexo/utreexod/pull/453) |
-| Arowolo | bdk_wallet · BDK (bdk-ffi) · Mostro (Lightning P2P exchange) | bdk_wallet [#571](https://github.com/bitcoindevkit/bdk_wallet/pull/571) · bdk-ffi [#1138](https://github.com/bitcoindevkit/bdk-ffi/pull/1138) · [#1135](https://github.com/bitcoindevkit/bdk-ffi/pull/1135) · [#1114](https://github.com/bitcoindevkit/bdk-ffi/pull/1114) · [#1102](https://github.com/bitcoindevkit/bdk-ffi/pull/1102) · mostro [#896](https://github.com/MostroP2P/mostro/pull/896) |
+| Stonepillar | Floresta · utreexod | Floresta [#1517](https://github.com/getfloresta/Floresta/pull/1517) · [#1486](https://github.com/getfloresta/Floresta/pull/1486) · [#1482](https://github.com/getfloresta/Floresta/pull/1482) · [#1447](https://github.com/getfloresta/Floresta/pull/1447) · [#1360](https://github.com/getfloresta/Floresta/pull/1360) · [#1249](https://github.com/getfloresta/Floresta/pull/1249) · [#926](https://github.com/getfloresta/Floresta/pull/926) BanMan · [#899](https://github.com/getfloresta/Floresta/pull/899) · [#872](https://github.com/getfloresta/Floresta/pull/872) · utreexod [#453](https://github.com/utreexo/utreexod/pull/453) |
+| Arowolo | bdk_wallet · BDK (bdk-ffi) · Mostro (Lightning P2P exchange) | bdk_wallet [#571](https://github.com/bitcoindevkit/bdk_wallet/pull/571) · bdk-ffi [#1160](https://github.com/bitcoindevkit/bdk-ffi/pull/1160) · [#1138](https://github.com/bitcoindevkit/bdk-ffi/pull/1138) · [#1135](https://github.com/bitcoindevkit/bdk-ffi/pull/1135) · [#1114](https://github.com/bitcoindevkit/bdk-ffi/pull/1114) · [#1102](https://github.com/bitcoindevkit/bdk-ffi/pull/1102) · mostro [#896](https://github.com/MostroP2P/mostro/pull/896) |
 | Dayvvo | Btrust website | [#25](https://github.com/btrustteam/website/pull/25) |
 | Muhammad | bdk_wallet | [#603](https://github.com/bitcoindevkit/bdk_wallet/pull/603) · [#528](https://github.com/bitcoindevkit/bdk_wallet/pull/528) |
-| Psychemist | Bitcoin Core | [#36825](https://github.com/bitcoin/bitcoin/pull/36825) wallet: fix migration with watch-only transactions |
+| Psychemist | Bitcoin Core | [#36930](https://github.com/bitcoin/bitcoin/pull/36930) · [#36825](https://github.com/bitcoin/bitcoin/pull/36825) wallet: fix migration with watch-only transactions |
 | Diegodev | gossip_observer · b4os-bitcoin | gossip_observer [#12](https://github.com/jharveyb/gossip_observer/pull/12) · b4os-bitcoin [#5](https://github.com/danielabrozzoni/b4os-bitcoin/pull/5) |
 | Mwihoti | Saving Satoshi | [#20](https://github.com/saving-satoshi/saving-satoshi-script/pull/20) |
 
@@ -176,7 +174,7 @@ Link states re-checked 18 November 2026.
 
 ## Code Reviews by Developer (105)
 
-Reviewing other people's pull requests is real work, and for maintainers it is most of the work. Listed here: PRs by someone else, in Bitcoin projects, where the builder left a GitHub review (approve, request changes or comment). Found with GitHub search `reviewed-by:LOGIN`, re-checked 30 November 2026. Date = month the PR was opened.
+Reviewing other people's pull requests is real work, and for maintainers it is most of the work. Listed here: PRs by someone else, in Bitcoin projects, where the builder left a GitHub review (approve, request changes or comment). Found with GitHub search `reviewed-by:LOGIN`, re-checked 1 December 2026. Date = month the PR was opened.
 
 | Developer | Reviewed | Projects | PRs |
 | --- | --- | --- | --- |
@@ -194,6 +192,9 @@ Reviewing other people's pull requests is real work, and for maintainers it is m
 <!-- data:end -->
 
 ## Change Log
+
+### December 2026
+- 1 Dec: monthly recount. New merge: Arowolo bdk_wallet #622. New open PRs: Peter rust-bitcoinkernel #236 and bitcoin #36909; Stonepillar Floresta #1482, #1486, #1517; Arowolo bdk-ffi #1160; Psychemist bitcoin #36930. "New This Month" also lists Vaan's 3 rust-miniscript merges found on 30 Nov. Vaan's self-merged bdk-cli #386 and #389 are still not counted. Totals: 134 merged in 32 projects, 40 open
 
 ### November 2026
 - 30 Nov: Vaan changed his GitHub handle from va-an to vadim-anfv; all his PRs now use the new handle. The new handle shows up in GitHub search (the old one did not), which found 3 more merged PRs of his in rust-miniscript (#1050, #1052, #1058, merged by the maintainer) and exact merge months for bdk-cli #224, #225, #241, #317. Added code reviews: every builder's reviews of other people's PRs in Bitcoin projects (105 reviews by 8 builders, Vaan 46). Totals: 133 merged in 32 projects, 35 open, shown here and on codeorange.dev/builders, refreshed by `tools/recount.py`
@@ -230,6 +231,7 @@ Reviewing other people's pull requests is real work, and for maintainers it is m
 * We count: Bitcoin Core, rust-bitcoin, BDK, LDK, rust-payjoin, Floresta, peer-observer, wallets, Lightning/eCash infrastructure, and Bitcoin education repos (marked as such)
 * We do NOT count: PRs to a developer's own repos, orgs or forks (including PRs they merged themselves), or non-Bitcoin projects
 * PRs made before a member joined Code Orange are listed with * and excluded from program-outcome claims
+* Work on forges that GitHub search cannot see (for example rust-bitcoin's own forge) is not collected automatically, and we never scrape those forges. Developers send us the links themselves; we add them by hand, marked † (self-reported). To add yours, open an issue or PR here with the links
 
 ---
 

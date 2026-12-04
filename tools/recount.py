@@ -63,7 +63,8 @@ def main():
     apply = "--apply" in sys.argv
     today = date.today().isoformat()
     d = json.loads(DATA.read_text())
-    listed = {(p["repo"].lower(), p["number"]): p for p in d["prs"]}
+    # entries with "url" are self-reported work on forges GitHub can't see: never touched here
+    listed = {(p["repo"].lower(), p["number"]): p for p in d["prs"] if not p.get("url")}
     known_repos = {r.lower(): r for r in d["projects"]}
     changes, review, invisible = [], [], []
 
@@ -115,7 +116,7 @@ def main():
     reviews, unknown = [], set()
     for c in d["contributors"]:
         gh = c["github"]
-        own = {(p["repo"].lower(), p["number"]) for p in d["prs"] if p["github"] == gh}
+        own = {(p["repo"].lower(), p["number"]) for p in d["prs"] if p["github"] == gh and not p.get("url")}
         for it in search(f"reviewed-by:{gh} is:pr -author:{gh}"):
             repo = it["repository_url"].split("/repos/")[1]
             owner = repo.split("/")[0].lower()

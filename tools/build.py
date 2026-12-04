@@ -16,6 +16,9 @@ Fields of a PR in data/prs.json:
   beforeJoining  true if merged before the author joined Code Orange (marked *)
   firstSeen      date of the recount that first listed it in its current state;
                  PRs with the latest "checked" date make up "New this month"
+  url            only for work on a forge GitHub search cannot see (e.g. rust-bitcoin's own
+                 forge): the direct link the developer sent us. Such entries are added by hand,
+                 marked † (self-reported) and never touched by tools/recount.py
 
 Fields of a review in data/prs.json ("reviews": PRs by other people that a builder reviewed):
   github, repo, number, status ("merged" | "open" | "closed"), month (month the PR was opened)
@@ -72,7 +75,11 @@ def long_date(iso):
 
 
 def url(p):
-    return f"https://github.com/{p['repo']}/pull/{p['number']}"
+    return p.get("url") or f"https://github.com/{p['repo']}/pull/{p['number']}"
+
+
+def mark(p):
+    return ("*" if p.get("beforeJoining") else "") + ("†" if p.get("url") else "")
 
 
 def stats(d):
@@ -81,6 +88,7 @@ def stats(d):
     return {
         "merged": len(merged),
         "before": sum(1 for p in merged if p.get("beforeJoining")),
+        "self": sum(1 for p in merged if p.get("url")),
         "open": len(opened),
         "repos": len({p["repo"].lower() for p in merged}),
         "contributors": len({p["github"] for p in merged}),
@@ -102,7 +110,7 @@ def link_list(prs, projects, with_repo_labels):
         if with_repo_labels and p["repo"] != last_repo:
             prefix = p["repo"].split("/")[1] + " "
         last_repo = p["repo"]
-        s = f"{prefix}[{label}]({url(p)})" + ("*" if p.get("beforeJoining") else "")
+        s = f"{prefix}[{label}]({url(p)})" + mark(p)
         if p.get("note"):
             s += f" {p['note']}"
         out.append(s)
@@ -125,7 +133,7 @@ def render(d):
     a("")
     a("| Metric | Count |")
     a("| --- | --- |")
-    a(f"| **Merged PRs (each linked below)** | **{s['merged']}** ({s['before']} of these predate the author joining Code Orange, marked *) |")
+    a(f"| **Merged PRs (each linked below)** | **{s['merged']}** ({s['before']} of these predate the author joining Code Orange, marked *{f"; {s['self']} self-reported from forges GitHub cannot see, marked †" if s['self'] else ""}) |")
     a(f"| **Open PRs (each linked below)** | **{s['open']}** |")
     a(f"| **Distinct repositories with a merged PR** | **{s['repos']}** |")
     a(f"| **Contributors with a merged PR** | **{s['contributors']}** |")
@@ -255,6 +263,7 @@ def build():
         assert p["repo"] in d["projects"], f"add {p['repo']} to projects"
         assert p["github"] in {c["github"] for c in d["contributors"]}, f"add {p['github']} to contributors"
         assert p["status"] in ("merged", "open"), p
+        assert not p.get("url") or (p["url"].startswith("https://") and "github.com" not in p["url"]), f"url is only for non-GitHub work: {p}"
         month_key(p["month"])
     for r in d.get("reviews", []):
         assert r["repo"] in d["projects"], f"add {r['repo']} to projects"
@@ -264,7 +273,7 @@ def build():
         month_key(r["month"])
     rkeys = [(r["github"], r["repo"].lower(), r["number"]) for r in d.get("reviews", [])]
     assert len(rkeys) == len(set(rkeys)), "duplicate reviews"
-    keys = [(p["repo"].lower(), p["number"]) for p in d["prs"]]
+    keys = [(p["repo"].lower(), p["number"], p.get("url", "")) for p in d["prs"]]
     dupes = {k for k in keys if keys.count(k) > 1}
     assert not dupes, f"duplicate PRs: {dupes}"
     readme = README.read_text()
