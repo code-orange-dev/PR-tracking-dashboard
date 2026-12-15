@@ -66,6 +66,8 @@ def main():
     # entries with "url" are self-reported work on forges GitHub can't see: never touched here
     listed = {(p["repo"].lower(), p["number"]): p for p in d["prs"] if not p.get("url")}
     known_repos = {r.lower(): r for r in d["projects"]}
+    # PRs decided by hand never to count (e.g. merged by their own author): skipped every recount
+    excluded = {(x["repo"].lower(), x["number"]) for x in d.get("excluded", [])}
     changes, review, invisible = [], [], []
 
     for c in d["contributors"]:
@@ -80,6 +82,8 @@ def main():
             key = (repo.lower(), it["number"])
             merged_at = (it.get("pull_request") or {}).get("merged_at")
             state = "merged" if merged_at else it["state"]  # open | closed (unmerged)
+            if key in excluded:
+                continue
             p = listed.get(key)
             link = it["html_url"]
             if p:

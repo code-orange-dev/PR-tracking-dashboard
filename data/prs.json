@@ -1,7 +1,7 @@
 {
  "_about": "Source of truth for the Code Orange PR dashboard. README.md and codeorange.dev are built from this file. Edit here, then run: python3 tools/build.py. Code reviews (PRs a builder reviewed, not their own) are in \"reviews\"; tools/recount.py refreshes them.",
- "checked": "2026-12-01",
- "reviewsChecked": "2026-12-01",
+ "checked": "2026-12-15",
+ "reviewsChecked": "2026-12-15",
  "contributors": [
   {
    "name": "Peter",
@@ -180,6 +180,18 @@
    "name": "esplora-cli"
   }
  },
+ "excluded": [
+  {
+   "repo": "bitcoindevkit/bdk-cli",
+   "number": 386,
+   "why": "merged by its author (maintainer)"
+  },
+  {
+   "repo": "bitcoindevkit/bdk-cli",
+   "number": 389,
+   "why": "merged by its author (maintainer)"
+  }
+ ],
  "prs": [
   {"github": "pzafonte", "repo": "bitcoin/bitcoin", "number": 34885, "status": "merged", "month": "Apr 2026"},
   {"github": "pzafonte", "repo": "bitcoin/bitcoin", "number": 35380, "status": "merged", "month": "Jul 2026", "note": "kernel: expose witness/scriptSig (Silent Payments scanning)"},
@@ -312,7 +324,7 @@
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk-ffi", "number": 1135, "status": "open", "month": "Sep 2026"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk-ffi", "number": 1114, "status": "open", "month": "Sep 2026"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk-ffi", "number": 1102, "status": "open", "month": "Aug 2026"},
-  {"github": "Arowolokehinde", "repo": "MostroP2P/mostro", "number": 896, "status": "open", "month": "Aug 2026"},
+  {"github": "Arowolokehinde", "repo": "MostroP2P/mostro", "number": 896, "status": "merged", "month": "Dec 2026", "firstSeen": "2026-12-15"},
   {"github": "muhahahmad68", "repo": "bitcoindevkit/bdk_wallet", "number": 603, "status": "open", "month": "Oct 2026"},
   {"github": "muhahahmad68", "repo": "bitcoindevkit/bdk_wallet", "number": 528, "status": "open", "month": "Aug 2026"},
   {"github": "0xlaga", "repo": "jharveyb/gossip_observer", "number": 12, "status": "open", "month": "Apr 2026"},
@@ -344,17 +356,18 @@
   {"github": "pzafonte", "repo": "kernel-node/kernel-node", "number": 124, "status": "open", "month": "Nov 2026", "firstSeen": "2026-11-18"},
   {"github": "pzafonte", "repo": "kernel-node/kernel-node", "number": 125, "status": "open", "month": "Nov 2026", "firstSeen": "2026-11-18"},
   {"github": "pzafonte", "repo": "kernel-node/kernel-node", "number": 126, "status": "open", "month": "Nov 2026", "firstSeen": "2026-11-18"},
-  {"github": "psychemist", "repo": "bitcoin/bitcoin", "number": 36825, "status": "open", "month": "Nov 2026", "note": "wallet: fix migration with watch-only transactions", "firstSeen": "2026-11-18"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk_wallet", "number": 622, "status": "merged", "month": "Nov 2026", "firstSeen": "2026-12-01"},
-  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1447, "status": "open", "month": "Oct 2026", "firstSeen": "2026-11-18"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1447, "status": "merged", "month": "Dec 2026", "firstSeen": "2026-12-15"},
   {"github": "Micah-Shallom", "repo": "utreexo/utreexod", "number": 453, "status": "open", "month": "Oct 2026", "firstSeen": "2026-11-18"},
-  {"github": "pzafonte", "repo": "sedited/rust-bitcoinkernel", "number": 236, "status": "open", "month": "Nov 2026", "firstSeen": "2026-12-01"},
+  {"github": "pzafonte", "repo": "sedited/rust-bitcoinkernel", "number": 236, "status": "merged", "month": "Dec 2026", "firstSeen": "2026-12-15"},
   {"github": "pzafonte", "repo": "bitcoin/bitcoin", "number": 36909, "status": "open", "month": "Nov 2026", "firstSeen": "2026-12-01"},
-  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1517, "status": "open", "month": "Nov 2026", "firstSeen": "2026-12-01"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1517, "status": "merged", "month": "Dec 2026", "firstSeen": "2026-12-15"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1486, "status": "open", "month": "Nov 2026", "firstSeen": "2026-12-01"},
-  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1482, "status": "open", "month": "Nov 2026", "firstSeen": "2026-12-01"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1482, "status": "merged", "month": "Dec 2026", "firstSeen": "2026-12-15"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk-ffi", "number": 1160, "status": "open", "month": "Nov 2026", "firstSeen": "2026-12-01"},
-  {"github": "psychemist", "repo": "bitcoin/bitcoin", "number": 36930, "status": "open", "month": "Nov 2026", "firstSeen": "2026-12-01"}
+  {"github": "psychemist", "repo": "bitcoin/bitcoin", "number": 36930, "status": "open", "month": "Nov 2026", "firstSeen": "2026-12-01"},
+  {"github": "pzafonte", "repo": "kernel-node/kernel-node", "number": 127, "status": "open", "month": "Dec 2026", "firstSeen": "2026-12-15"},
+  {"github": "vadim-anfv", "repo": "aaron-recompile/mastering-taproot", "number": 45, "status": "open", "month": "Dec 2026", "firstSeen": "2026-12-15"}
  ],
  "reviews": [
   {"github": "pzafonte", "repo": "kernel-node/kernel-node", "number": 114, "status": "merged", "month": "Oct 2026"},
@@ -370,14 +383,18 @@
   {"github": "pzafonte", "repo": "rust-bitcoin/rust-bitcoin", "number": 5998, "status": "merged", "month": "Apr 2026"},
   {"github": "pzafonte", "repo": "btcsuite/btcd", "number": 2478, "status": "open", "month": "Jan 2026"},
   {"github": "pzafonte", "repo": "bitcoin/bitcoin", "number": 32427, "status": "open", "month": "May 2025"},
+  {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 396, "status": "merged", "month": "Nov 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 388, "status": "merged", "month": "Nov 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 387, "status": "merged", "month": "Nov 2026"},
+  {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 384, "status": "merged", "month": "Nov 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 383, "status": "merged", "month": "Nov 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 378, "status": "open", "month": "Nov 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 377, "status": "merged", "month": "Nov 2026"},
+  {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 376, "status": "open", "month": "Nov 2026"},
+  {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 374, "status": "open", "month": "Nov 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 373, "status": "merged", "month": "Nov 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk", "number": 2454, "status": "open", "month": "Nov 2026"},
-  {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 370, "status": "open", "month": "Oct 2026"},
+  {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 370, "status": "merged", "month": "Oct 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 369, "status": "merged", "month": "Oct 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 367, "status": "merged", "month": "Oct 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 366, "status": "merged", "month": "Oct 2026"},
@@ -416,11 +433,16 @@
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 236, "status": "merged", "month": "Jan 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 235, "status": "merged", "month": "Jan 2026"},
   {"github": "vadim-anfv", "repo": "bitcoindevkit/bdk-cli", "number": 223, "status": "closed", "month": "Oct 2025"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1552, "status": "open", "month": "Dec 2026"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1550, "status": "open", "month": "Dec 2026"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1548, "status": "open", "month": "Dec 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1499, "status": "open", "month": "Nov 2026"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1497, "status": "open", "month": "Nov 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1382, "status": "merged", "month": "Oct 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1374, "status": "open", "month": "Oct 2026"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1370, "status": "open", "month": "Oct 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1369, "status": "merged", "month": "Oct 2026"},
-  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1365, "status": "open", "month": "Oct 2026"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1365, "status": "merged", "month": "Oct 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1364, "status": "open", "month": "Oct 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1336, "status": "open", "month": "Sep 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1331, "status": "merged", "month": "Sep 2026"},
@@ -431,6 +453,7 @@
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1290, "status": "merged", "month": "Aug 2026"},
   {"github": "Micah-Shallom", "repo": "rust-bitcoin/rust-bitcoin", "number": 6697, "status": "merged", "month": "Aug 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1250, "status": "merged", "month": "Aug 2026"},
+  {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1243, "status": "open", "month": "Aug 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1235, "status": "merged", "month": "Jul 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1233, "status": "merged", "month": "Jul 2026"},
   {"github": "Micah-Shallom", "repo": "getfloresta/Floresta", "number": 1231, "status": "merged", "month": "Jul 2026"},
@@ -454,6 +477,7 @@
   {"github": "dayvvo", "repo": "getAlby/bitcoin-connect", "number": 279, "status": "merged", "month": "Feb 2025"},
   {"github": "dayvvo", "repo": "getAlby/js-sdk", "number": 297, "status": "merged", "month": "Jan 2025"},
   {"github": "Arowolokehinde", "repo": "bitcoindevkit/bdk_wallet", "number": 533, "status": "open", "month": "Aug 2026"},
+  {"github": "muhahahmad68", "repo": "bitcoindevkit/bdk_wallet", "number": 672, "status": "open", "month": "Dec 2026"},
   {"github": "psychemist", "repo": "bitcoin/bitcoin", "number": 36011, "status": "merged", "month": "Aug 2026"},
   {"github": "RazorBest", "repo": "peer-observer/peer-observer", "number": 438, "status": "merged", "month": "May 2026"},
   {"github": "RazorBest", "repo": "peer-observer/peer-observer", "number": 420, "status": "merged", "month": "Apr 2026"},
